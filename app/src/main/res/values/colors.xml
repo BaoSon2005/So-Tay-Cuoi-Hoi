@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_red">#B22222</color>
+    <color name="primary_red_dark">#8F1717</color>
+    <color name="primary_red_light">#F8EAEA</color>
+    <color name="primary_red_soft">#FFE0E0</color>
+
+    <color name="gold">#D4AF37</color>
+    <color name="gold_light">#FFF4C7</color>
+    <color name="gold_soft">#FFF8DF</color>
+
+    <color name="chart_green">#2D5A27</color>
+    <color name="chart_green_soft">#E6F0E4</color>
+    <color name="chart_yellow">#FFD966</color>
+    <color name="chart_gray">#E8E8E8</color>
+
+    <color name="screen_bg">#FAFAFA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F4F4F4</color>
+    <color name="surface_muted">#F1F1F1</color>
+    <color name="stroke_light">#E7E0E0</color>
+    <color name="text_primary">#2D1111</color>
+    <color name="text_secondary">#6C4D4D</color>
+    <color name="text_muted">#9A8A8A</color>
+
+    <color name="safe_blue_bg">#F0F7FF</color>
+    <color name="safe_blue">#246B9B</color>
+    <color name="success_green">#5B6E00</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray">#808080</color>
+
+    <color name="secondary_orange">#FF8C00</color>
+    <color name="gold_text">#D4AF37</color>
+    <color name="white_text">#FFFFFF</color>
+</resources>
