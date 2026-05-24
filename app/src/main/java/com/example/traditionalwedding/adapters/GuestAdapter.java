@@ -14,10 +14,22 @@ import com.example.traditionalwedding.models.Guest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class GuestAdapter extends RecyclerView.Adapter<GuestAdapter.ViewHolder> {
 
+    public interface OnGuestInteractionListener {
+        void onGuestClicked(int position);
+
+        void onGuestLongClicked(int position);
+    }
+
     private final List<Guest> guests = new ArrayList<>();
+    private final OnGuestInteractionListener listener;
+
+    public GuestAdapter(OnGuestInteractionListener listener) {
+        this.listener = listener;
+    }
 
     public void submitList(List<Guest> newGuests) {
         guests.clear();
@@ -33,7 +45,7 @@ public class GuestAdapter extends RecyclerView.Adapter<GuestAdapter.ViewHolder> 
                 parent,
                 false
         );
-        return new ViewHolder(binding);
+        return new ViewHolder(binding, listener);
     }
 
     @Override
@@ -49,40 +61,52 @@ public class GuestAdapter extends RecyclerView.Adapter<GuestAdapter.ViewHolder> 
     static class ViewHolder extends RecyclerView.ViewHolder {
 
         private final ItemGuestBinding binding;
+        private final OnGuestInteractionListener listener;
 
-        ViewHolder(ItemGuestBinding binding) {
+        ViewHolder(ItemGuestBinding binding, OnGuestInteractionListener listener) {
             super(binding.getRoot());
             this.binding = binding;
+            this.listener = listener;
         }
 
         void bind(Guest guest) {
             binding.tvGuestInitials.setText(createInitials(guest.getName()));
             binding.tvGuestName.setText(guest.getName());
-            binding.tvGuestMeta.setText(guest.getSide() + " · " + guest.getTotalPeople() + " người");
-            binding.tvGuestTable.setText(guest.getTableName());
+            binding.tvGuestMeta.setText(guest.getPhone().isEmpty()
+                    ? guest.getGuestCount() + " người"
+                    : guest.getPhone() + " · " + guest.getGuestCount() + " người");
             binding.tvGuestStatus.setText(guest.isConfirmed() ? "Đã xác nhận" : "Chờ phản hồi");
 
-            int colorRes = R.color.gold;
-            if (Guest.SIDE_NOI.equals(guest.getSide())) {
-                colorRes = R.color.gold;
-            } else if (Guest.SIDE_NGOAI.equals(guest.getSide())) {
-                colorRes = R.color.chart_green;
-            } else if (Guest.SIDE_FRIENDS.equals(guest.getSide())) {
-                colorRes = R.color.surface_muted;
-            }
+            int colorRes = guest.isConfirmed() ? R.color.chart_green : R.color.gold;
             int color = ContextCompat.getColor(binding.getRoot().getContext(), colorRes);
             binding.tvGuestInitials.setBackgroundTintList(ColorStateList.valueOf(color));
+
+            binding.getRoot().setOnClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION) {
+                    listener.onGuestClicked(position);
+                }
+            });
+            binding.getRoot().setOnLongClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION) {
+                    listener.onGuestLongClicked(position);
+                }
+                return true;
+            });
         }
 
         private String createInitials(String name) {
-            String[] parts = name.trim().split("\\s+");
-            if (parts.length == 0) {
-                return "";
+            String trimmed = name == null ? "" : name.trim();
+            if (trimmed.isEmpty()) {
+                return "KM";
             }
+
+            String[] parts = trimmed.split("\\s+");
             if (parts.length == 1) {
-                return parts[0].substring(0, Math.min(2, parts[0].length())).toUpperCase();
+                return parts[0].substring(0, Math.min(2, parts[0].length())).toUpperCase(Locale.ROOT);
             }
-            return (parts[0].substring(0, 1) + parts[parts.length - 1].substring(0, 1)).toUpperCase();
+            return (parts[0].substring(0, 1) + parts[parts.length - 1].substring(0, 1)).toUpperCase(Locale.ROOT);
         }
     }
 }

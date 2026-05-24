@@ -38,19 +38,19 @@
             android:fontFamily="serif"
             android:includeFontPadding="false"
             android:maxLines="2"
-            android:text="Sổ Tay Cưới Hỏi Việt Nam"
+            android:text="@string/app_name"
             android:textColor="@color/primary_red"
             android:textSize="18sp"
             android:textStyle="bold" />
 
         <ImageButton
-            android:id="@+id/btnNotifications"
+            android:id="@+id/btnSettings"
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Thông báo"
+            android:contentDescription="Cài đặt"
             android:padding="8dp"
-            android:src="@drawable/ic_notifications_24"
+            android:src="@drawable/ic_settings_24"
             app:tint="@color/primary_red" />
     </LinearLayout>
 
@@ -88,7 +88,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="serif"
-                android:text="Khách mời &amp; Chỗ ngồi"
+                android:text="Khách mời"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -98,9 +98,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:text="Danh sách đang trống, sẵn sàng để thêm khách mời đầu tiên."
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                tools:text="120 khách mời, 8 bàn tiệc nhà trai" />
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -112,193 +112,60 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddGuest"
                     android:layout_width="0dp"
-                    android:layout_height="36dp"
+                    android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:minHeight="0dp"
                     android:text="+ Thêm khách"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     app:backgroundTint="@color/primary_red"
-                    app:cornerRadius="18dp"
+                    app:cornerRadius="20dp"
                     app:icon="@drawable/ic_add_24"
                     app:iconSize="16dp"
                     app:iconTint="@color/white" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnTableMap"
+                    android:id="@+id/btnExportGuests"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="36dp"
+                    android:layout_height="40dp"
                     android:layout_weight="1"
                     android:minHeight="0dp"
-                    android:text="Thêm Bàn"
+                    android:text="Xuất CSV"
                     android:textAllCaps="false"
                     android:textColor="@color/primary_red"
-                    android:textSize="11sp"
-                    app:cornerRadius="18dp"
-                    app:icon="@drawable/ic_table_24"
+                    android:textSize="12sp"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_copy_24"
                     app:iconSize="16dp"
                     app:iconTint="@color/primary_red"
                     app:strokeColor="@color/primary_red" />
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/guestFilterGroup"
+            <TextView
+                android:id="@+id/tvEmptyGuests"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
-                android:layout_marginTop="12dp"
-                app:checkedButton="@id/chipAll"
-                app:selectionRequired="true"
-                app:singleSelection="true">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/chipAll"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Tất cả"
-                    android:textAllCaps="false"
-                    android:textColor="@color/filter_button_text"
-                    android:textSize="10sp"
-                    app:backgroundTint="@color/filter_button_background"
-                    app:cornerRadius="18dp"
-                    app:strokeColor="@color/stroke_light" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/chipNoi"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Họ nội"
-                    android:textAllCaps="false"
-                    android:textColor="@color/filter_button_text"
-                    android:textSize="10sp"
-                    app:backgroundTint="@color/filter_button_background"
-                    app:cornerRadius="18dp"
-                    app:strokeColor="@color/stroke_light" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/chipNgoai"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Họ ngoại"
-                    android:textAllCaps="false"
-                    android:textColor="@color/filter_button_text"
-                    android:textSize="10sp"
-                    app:backgroundTint="@color/filter_button_background"
-                    app:cornerRadius="18dp"
-                    app:strokeColor="@color/stroke_light" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/chipFriends"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Bạn bè"
-                    android:textAllCaps="false"
-                    android:textColor="@color/filter_button_text"
-                    android:textSize="10sp"
-                    app:backgroundTint="@color/filter_button_background"
-                    app:cornerRadius="18dp"
-                    app:strokeColor="@color/stroke_light" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
-            <LinearLayout
-                android:id="@+id/searchBox"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginTop="10dp"
+                android:layout_height="140dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/bg_card_white_16"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_search_24"
-                    app:tint="@color/text_muted" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:text="Tìm kiếm khách mời..."
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp" />
-            </LinearLayout>
+                android:gravity="center"
+                android:padding="18dp"
+                android:text="Chưa có khách mời nào. Hãy thêm khách mời đầu tiên!"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvGuests"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:nestedScrollingEnabled="false"
+                android:visibility="gone"
                 tools:itemCount="4"
-                tools:listitem="@layout/item_guest" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardSeats"
-                android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/surface"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="1dp"
-                app:strokeColor="@color/stroke_light"
-                app:strokeWidth="1dp">
-
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:id="@+id/tvStage"
-                        android:layout_width="118dp"
-                        android:layout_height="44dp"
-                        android:layout_gravity="top|center_horizontal"
-                        android:background="@drawable/bg_pill_red_light"
-                        android:fontFamily="serif"
-                        android:gravity="center"
-                        android:text="Khu Vực\nSân Khấu"
-                        android:textColor="@color/primary_red"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvTableOne"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:layout_gravity="bottom|start"
-                        android:layout_marginStart="30dp"
-                        android:layout_marginBottom="16dp"
-                        android:background="@drawable/bg_table_red"
-                        android:gravity="center"
-                        android:text="Bàn 1\nHọ nội · 8/10"
-                        android:textColor="@color/primary_red"
-                        android:textSize="10sp" />
-
-                    <TextView
-                        android:id="@+id/tvTableTwo"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:layout_gravity="bottom|end"
-                        android:layout_marginEnd="30dp"
-                        android:layout_marginBottom="16dp"
-                        android:background="@drawable/bg_table_gold"
-                        android:gravity="center"
-                        android:text="Bàn 2\nĐồng nghiệp · 10/10"
-                        android:textColor="@color/text_primary"
-                        android:textSize="10sp" />
-                </FrameLayout>
-            </com.google.android.material.card.MaterialCardView>
+                tools:listitem="@layout/item_guest"
+                tools:visibility="visible" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

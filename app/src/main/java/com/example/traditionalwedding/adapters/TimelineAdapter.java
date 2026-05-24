@@ -13,6 +13,7 @@ import com.example.traditionalwedding.R;
 import com.example.traditionalwedding.databinding.ItemTimelineBinding;
 import com.example.traditionalwedding.models.WeddingEvent;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TimelineAdapter extends RecyclerView.Adapter<TimelineAdapter.ViewHolder> {
@@ -20,7 +21,13 @@ public class TimelineAdapter extends RecyclerView.Adapter<TimelineAdapter.ViewHo
     private final List<WeddingEvent> events;
 
     public TimelineAdapter(List<WeddingEvent> events) {
-        this.events = events;
+        this.events = new ArrayList<>(events);
+    }
+
+    public void submitList(List<WeddingEvent> newEvents) {
+        events.clear();
+        events.addAll(newEvents);
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -82,9 +89,6 @@ public class TimelineAdapter extends RecyclerView.Adapter<TimelineAdapter.ViewHo
 
             if (event.getStatus() == WeddingEvent.Status.COMPLETED) {
                 binding.ivDone.setVisibility(View.VISIBLE);
-                binding.circleEvent.setBackgroundTintList(ColorStateList.valueOf(
-                        ContextCompat.getColor(binding.getRoot().getContext(), R.color.surface_muted)
-                ));
                 binding.ivEventIcon.setImageTintList(ColorStateList.valueOf(red));
                 binding.tvSubtitle.setText("Đã hoàn thành");
                 binding.ivDone.setBackgroundTintList(ColorStateList.valueOf(green));
@@ -101,10 +105,7 @@ public class TimelineAdapter extends RecyclerView.Adapter<TimelineAdapter.ViewHo
                 binding.circleEvent.setBackgroundTintList(ColorStateList.valueOf(red));
                 binding.ivEventIcon.setImageTintList(ColorStateList.valueOf(white));
                 binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(redSoft));
-                return;
             }
-
-            binding.tvSubtitle.setText(event.getDescription());
         }
     }
 }

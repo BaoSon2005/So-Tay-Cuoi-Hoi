@@ -38,19 +38,19 @@
             android:fontFamily="serif"
             android:includeFontPadding="false"
             android:maxLines="2"
-            android:text="Sổ Tay Cưới Hỏi Việt Nam"
+            android:text="@string/app_name"
             android:textColor="@color/primary_red"
             android:textSize="18sp"
             android:textStyle="bold" />
 
         <ImageButton
-            android:id="@+id/btnNotifications"
+            android:id="@+id/btnSettings"
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Thông báo"
+            android:contentDescription="Cài đặt"
             android:padding="8dp"
-            android:src="@drawable/ic_notifications_24"
+            android:src="@drawable/ic_settings_24"
             app:tint="@color/primary_red" />
     </LinearLayout>
 
@@ -103,7 +103,7 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddBudget"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="40dp"
                     android:minHeight="0dp"
                     android:paddingStart="12dp"
                     android:paddingEnd="14dp"
@@ -112,7 +112,7 @@
                     android:textColor="@color/white"
                     android:textSize="11sp"
                     app:backgroundTint="@color/primary_red"
-                    app:cornerRadius="18dp"
+                    app:cornerRadius="20dp"
                     app:icon="@drawable/ic_add_24"
                     app:iconPadding="2dp"
                     app:iconSize="16dp"
@@ -124,11 +124,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:visibility="gone"
                 app:cardBackgroundColor="@color/surface"
                 app:cardCornerRadius="@dimen/card_corner_radius"
                 app:cardElevation="1dp"
                 app:strokeColor="@color/stroke_light"
-                app:strokeWidth="1dp">
+                app:strokeWidth="1dp"
+                tools:visibility="visible">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -196,10 +198,10 @@
                             android:id="@+id/tvBudgetPlanned"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:text="0 đ"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
-                            android:textStyle="bold"
-                            tools:text="500.000.000 đ" />
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <ProgressBar
@@ -209,7 +211,7 @@
                         android:layout_height="8dp"
                         android:layout_marginTop="8dp"
                         android:max="100"
-                        android:progress="100"
+                        android:progress="0"
                         android:progressDrawable="@drawable/progress_gold_rounded" />
 
                     <LinearLayout
@@ -231,10 +233,10 @@
                             android:id="@+id/tvBudgetSpent"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:text="0 đ"
                             android:textColor="@color/primary_red"
                             android:textSize="12sp"
-                            android:textStyle="bold"
-                            tools:text="350.000.000 đ" />
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <ProgressBar
@@ -244,8 +246,8 @@
                         android:layout_height="8dp"
                         android:layout_marginTop="8dp"
                         android:max="100"
-                        android:progressDrawable="@drawable/progress_red_rounded"
-                        tools:progress="70" />
+                        android:progress="0"
+                        android:progressDrawable="@drawable/progress_red_rounded" />
 
                     <TextView
                         android:id="@+id/tvBudgetStatus"
@@ -254,9 +256,9 @@
                         android:layout_marginTop="14dp"
                         android:background="@drawable/bg_safe_notice"
                         android:padding="12dp"
-                        android:textColor="@color/safe_blue"
-                        android:textSize="12sp"
-                        tools:text="Bạn đang chi tiêu trong mức an toàn. Còn lại 150.000.000 đ." />
+                        android:text="Chưa có khoản chi nào. Hãy thêm chi phí đầu tiên để theo dõi ngân sách."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -271,14 +273,28 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
+            <TextView
+                android:id="@+id/tvBudgetEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card_white_16"
+                android:gravity="center"
+                android:padding="18dp"
+                android:text="Chưa có khoản chi nào. Hãy bấm “+ Thêm chi phí” để bắt đầu."
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvBudget"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:nestedScrollingEnabled="false"
-                tools:itemCount="4"
-                tools:listitem="@layout/item_budget" />
+                android:visibility="gone"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_budget"
+                tools:visibility="visible" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

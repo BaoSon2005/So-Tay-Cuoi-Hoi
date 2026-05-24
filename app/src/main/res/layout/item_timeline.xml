@@ -112,7 +112,7 @@
                 android:layout_marginTop="4dp"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
-                tools:text="Chuẩn bị tráp sính lễ và đội bê tráp" />
+                tools:text="Chưa chuẩn bị tráp sính lễ và đội bê tráp" />
 
             <TextView
                 android:id="@+id/tvDate"
@@ -121,7 +121,7 @@
                 android:layout_marginTop="6dp"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
-                tools:text="20 Tháng 06, 2026" />
+                tools:text="Chưa thiết lập" />
 
             <ProgressBar
                 android:id="@+id/progressEvent"
@@ -132,7 +132,7 @@
                 android:max="100"
                 android:progressDrawable="@drawable/progress_red_rounded"
                 android:visibility="gone"
-                tools:progress="65"
+                tools:progress="0"
                 tools:visibility="visible" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

@@ -15,7 +15,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private ActivitySplashBinding binding;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable openNextScreen = () -> {
+    private final Runnable openRoleSelection = () -> {
         startActivity(new Intent(this, RoleSelectionActivity.class));
         finish();
     };
@@ -25,12 +25,12 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        handler.postDelayed(openNextScreen, SPLASH_DELAY_MS);
+        handler.postDelayed(openRoleSelection, SPLASH_DELAY_MS);
     }
 
     @Override
     protected void onDestroy() {
-        handler.removeCallbacks(openNextScreen);
+        handler.removeCallbacks(openRoleSelection);
         binding = null;
         super.onDestroy();
     }

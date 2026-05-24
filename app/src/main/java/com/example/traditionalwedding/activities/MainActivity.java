@@ -12,6 +12,7 @@ import com.example.traditionalwedding.fragments.BudgetFragment;
 import com.example.traditionalwedding.fragments.ChecklistFragment;
 import com.example.traditionalwedding.fragments.DashboardFragment;
 import com.example.traditionalwedding.fragments.GuestsFragment;
+import com.example.traditionalwedding.fragments.SettingsFragment;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -32,12 +33,22 @@ public class MainActivity extends AppCompatActivity {
 
         binding.bottomNav.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
-            if (itemId == selectedNavId && getSupportFragmentManager().findFragmentById(R.id.frameContainer) != null) {
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.frameContainer);
+            if (itemId == selectedNavId
+                    && currentFragment != null
+                    && !(currentFragment instanceof SettingsFragment)) {
                 return true;
             }
             selectedNavId = itemId;
             loadFragment(createFragment(itemId));
             return true;
+        });
+        binding.bottomNav.setOnItemReselectedListener(item -> {
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.frameContainer);
+            if (currentFragment instanceof SettingsFragment) {
+                selectedNavId = item.getItemId();
+                loadFragment(createFragment(selectedNavId));
+            }
         });
 
         binding.bottomNav.setSelectedItemId(selectedNavId);
@@ -60,10 +71,24 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadFragment(@NonNull Fragment fragment) {
+        getSupportFragmentManager().popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
         getSupportFragmentManager()
                 .beginTransaction()
                 .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
                 .replace(R.id.frameContainer, fragment)
+                .commit();
+    }
+
+    public void openSettings() {
+        Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.frameContainer);
+        if (currentFragment instanceof SettingsFragment) {
+            return;
+        }
+        getSupportFragmentManager()
+                .beginTransaction()
+                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+                .replace(R.id.frameContainer, new SettingsFragment())
+                .addToBackStack(SettingsFragment.class.getSimpleName())
                 .commit();
     }
 

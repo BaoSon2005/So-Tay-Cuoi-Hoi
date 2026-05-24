@@ -17,11 +17,17 @@ import java.util.Locale;
 
 public class BudgetAdapter extends RecyclerView.Adapter<BudgetAdapter.ViewHolder> {
 
+    public interface OnBudgetInteractionListener {
+        void onBudgetLongClicked(int position);
+    }
+
     private final List<BudgetItem> list;
     private final DecimalFormat moneyFormat;
+    private final OnBudgetInteractionListener listener;
 
-    public BudgetAdapter(List<BudgetItem> list) {
+    public BudgetAdapter(List<BudgetItem> list, OnBudgetInteractionListener listener) {
         this.list = list;
+        this.listener = listener;
         DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
         symbols.setGroupingSeparator('.');
         moneyFormat = new DecimalFormat("#,###", symbols);
@@ -35,7 +41,7 @@ public class BudgetAdapter extends RecyclerView.Adapter<BudgetAdapter.ViewHolder
                 parent,
                 false
         );
-        return new ViewHolder(binding);
+        return new ViewHolder(binding, listener);
     }
 
     @Override
@@ -51,10 +57,12 @@ public class BudgetAdapter extends RecyclerView.Adapter<BudgetAdapter.ViewHolder
     static class ViewHolder extends RecyclerView.ViewHolder {
 
         private final ItemBudgetBinding binding;
+        private final OnBudgetInteractionListener listener;
 
-        ViewHolder(ItemBudgetBinding binding) {
+        ViewHolder(ItemBudgetBinding binding, OnBudgetInteractionListener listener) {
             super(binding.getRoot());
             this.binding = binding;
+            this.listener = listener;
         }
 
         void bind(BudgetItem item, DecimalFormat moneyFormat) {
@@ -65,6 +73,13 @@ public class BudgetAdapter extends RecyclerView.Adapter<BudgetAdapter.ViewHolder
             binding.tvBudgetMethod.setText(item.getPaymentMethod());
             binding.ivBudgetIcon.setImageResource(item.getIconResId());
             binding.iconContainer.setBackgroundTintList(ColorStateList.valueOf(item.getColor()));
+            binding.getRoot().setOnLongClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION) {
+                    listener.onBudgetLongClicked(position);
+                }
+                return true;
+            });
         }
 
         private String formatMoney(DecimalFormat moneyFormat, double amount) {

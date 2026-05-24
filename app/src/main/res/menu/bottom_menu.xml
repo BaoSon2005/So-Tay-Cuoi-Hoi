@@ -3,17 +3,17 @@
     <item
         android:id="@+id/nav_dashboard"
         android:icon="@drawable/ic_dashboard_24"
-        android:title="Dashboard" />
+        android:title="Tổng quan" />
     <item
         android:id="@+id/nav_checklist"
         android:icon="@drawable/ic_checklist_24"
-        android:title="Checklist" />
+        android:title="Lộ trình" />
     <item
         android:id="@+id/nav_guests"
         android:icon="@drawable/ic_people_24"
-        android:title="Guests" />
+        android:title="Khách mời" />
     <item
         android:id="@+id/nav_budget"
         android:icon="@drawable/ic_budget_24"
-        android:title="Budget" />
+        android:title="Ngân sách" />
 </menu>

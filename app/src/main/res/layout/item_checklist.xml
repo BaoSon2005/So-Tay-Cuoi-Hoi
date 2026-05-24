@@ -80,7 +80,7 @@
                 android:maxLines="1"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp"
-                tools:text="Nhà trai chuẩn bị tráp chính" />
+                tools:text="Tráp chính cho lễ ăn hỏi" />
         </LinearLayout>
     </LinearLayout>
 

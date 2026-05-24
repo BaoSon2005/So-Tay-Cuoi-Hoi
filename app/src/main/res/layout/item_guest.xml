@@ -21,12 +21,12 @@
 
         <TextView
             android:id="@+id/tvGuestInitials"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:background="@drawable/bg_circle_gold"
             android:gravity="center"
             android:textColor="@color/text_primary"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold"
             tools:text="NT" />
 
@@ -43,7 +43,7 @@
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 tools:text="Nguyễn Văn An" />
 
@@ -54,33 +54,18 @@
                 android:layout_marginTop="2dp"
                 android:maxLines="1"
                 android:textColor="@color/text_secondary"
-                android:textSize="10sp"
-                tools:text="Họ nội · 2 người" />
+                android:textSize="11sp"
+                tools:text="0901 234 567 · 2 người" />
         </LinearLayout>
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvGuestStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="end"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvGuestTable"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary"
-                android:textSize="10sp"
-                tools:text="Bàn 1" />
-
-            <TextView
-                android:id="@+id/tvGuestStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:textColor="@color/primary_red"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                tools:text="Đã xác nhận" />
-        </LinearLayout>
+            android:layout_marginStart="8dp"
+            android:textColor="@color/primary_red"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            tools:text="Chờ phản hồi" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
